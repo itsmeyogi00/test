@@ -1,0 +1,107 @@
+@import "tailwindcss" source(none);
+@source "../src";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --radius-2xl: calc(var(--radius) + 8px);
+  --radius-3xl: calc(var(--radius) + 12px);
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-forest: var(--forest);
+  --color-pine: var(--pine);
+  --color-leaf: var(--leaf);
+  --color-wood: var(--wood);
+  --color-gold: var(--gold);
+  --font-display: var(--font-display);
+  --font-sans: var(--font-sans);
+}
+
+:root {
+  --radius: 0.75rem;
+  /* Brand */
+  --forest: oklch(0.45 0.13 145);      /* #0E5A2A */
+  --pine: oklch(0.33 0.10 145);        /* #123D1F */
+  --leaf: oklch(0.68 0.18 142);        /* #4CAF50 */
+  --wood: oklch(0.55 0.10 60);         /* #9B6B3E */
+  --gold: oklch(0.78 0.16 70);         /* #F4A623 */
+
+  --background: oklch(0.985 0.005 145);  /* #F8FAF8 */
+  --foreground: oklch(0.18 0.04 145);
+  --card: oklch(1 0 0);
+  --card-foreground: oklch(0.18 0.04 145);
+  --popover: oklch(1 0 0);
+  --popover-foreground: oklch(0.18 0.04 145);
+  --primary: var(--forest);
+  --primary-foreground: oklch(1 0 0);
+  --secondary: oklch(0.95 0.02 145);
+  --secondary-foreground: var(--pine);
+  --muted: oklch(0.95 0.02 145);
+  --muted-foreground: oklch(0.45 0.02 145);
+  --accent: var(--gold);
+  --accent-foreground: var(--pine);
+  --destructive: oklch(0.55 0.22 27);
+  --destructive-foreground: oklch(1 0 0);
+  --border: oklch(0.9 0.02 145);
+  --input: oklch(0.92 0.015 145);
+  --ring: var(--leaf);
+
+  --font-display: "Fraunces", "Georgia", serif;
+  --font-sans: "Inter", system-ui, sans-serif;
+
+  --gradient-hero: linear-gradient(135deg, var(--pine) 0%, var(--forest) 60%, oklch(0.55 0.15 145) 100%);
+  --gradient-cta: linear-gradient(135deg, var(--gold) 0%, var(--leaf) 100%);
+  --gradient-leaf: linear-gradient(135deg, var(--leaf) 0%, var(--forest) 100%);
+  --shadow-elevated: 0 20px 60px -20px oklch(0.33 0.10 145 / 0.35);
+  --shadow-glow: 0 0 60px oklch(0.68 0.18 142 / 0.45);
+  --shadow-card: 0 8px 30px -12px oklch(0.33 0.10 145 / 0.18);
+}
+
+@layer base {
+  * {
+    border-color: var(--color-border);
+  }
+  html {
+    scroll-behavior: smooth;
+  }
+  body {
+    background-color: var(--color-background);
+    color: var(--color-foreground);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+  }
+  h1, h2, h3, h4 {
+    font-family: var(--font-display);
+    letter-spacing: -0.02em;
+  }
+  ::selection {
+    background: var(--leaf);
+    color: var(--pine);
+  }
+}
+
+@utility text-balance {
+  text-wrap: balance;
+}
